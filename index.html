@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FlipMemory</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="container">
+
+    <header>
+      <h1>🎮 FlipMemory</h1>
+
+      <div class="stats">
+        <div>⏰ Temps : <span id="timer">0</span>s</div>
+        <div>🎯 Tentatives : <span id="attempts">0</span></div>
+        <div>🏆 Best : <span id="bestScore">--</span></div>
+      </div>
+
+      <div class="controls">
+        <select id="difficulty">
+          <option value="easy">Facile (4×4)</option>
+          <option value="hard">Difficile (6×4)</option>
+        </select>
+
+        <button id="restartBtn">⟲ Rejouer</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="gameBoard" class="board"></div>
+    </main>
+
+    <div id="winScreen" class="win hidden">
+      <div class="win-box">
+        <h2>🎉 Bravo !</h2>
+        <p id="winText"></p>
+        <button onclick="restartGame()">Rejouer</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

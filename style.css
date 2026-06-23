@@ -1,0 +1,138 @@
+* {
+    box-sizing: border-box;
+    font-family: system-ui, sans-serif;
+  }
+  
+  body {
+    margin: 0;
+    background: #FE7F2D;
+    color: #233D4D;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .container {
+    width: 100%;
+    max-width: 1000px;
+    padding: 15px;
+  }
+  
+  /* HEADER */
+  header {
+    text-align: center;
+  }
+  
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 10px 0;
+    font-size: 14px;
+  }
+  
+  .controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+  }
+  
+  button, select {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background-color: #EAECF0;
+  }
+  
+  /* BOARD */
+  .board {
+    display: grid;
+    gap: 12px;
+    justify-content: center;
+    margin: 0 auto;
+  }
+  
+  /* CARD */
+  .card {
+    width: clamp(50px, 10vw, 90px);
+    height: clamp(50px, 10vw, 90px);
+    perspective: 1000px;
+  }
+  
+  .card-inner {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+    position: relative;
+  }
+  
+  .card.flip .card-inner {
+    transform: rotateY(180deg);
+  }
+  
+  .card-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(18px, 4vw, 32px);
+    border-radius: 12px;
+    backface-visibility: hidden;
+  }
+  
+  .front {
+    background: #EAECF0;
+  }
+  
+  .back {
+    color: White;
+    background: #333D6D;
+    transform: rotateY(180deg);
+  }
+  
+  /* WIN SCREEN */
+  .win {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+  }
+  
+  .win-box {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+  }
+  
+  .hidden {
+    display: none;
+  }
+  
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .stats {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .controls {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .card {
+      width: 55px;
+      height: 55px;
+    }
+  }
